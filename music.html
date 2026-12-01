@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://static.elfsight.com https://player-widget.mixcloud.com https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; img-src 'self' data: https: ; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https: ; media-src https: ; frame-src https://www.youtube.com https://player-widget.mixcloud.com ; report-uri /csp-report">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>David KRK · MUSIC · DJ TECHNO & PRODUCER</title>
-  <meta name="description" content="Découvrez la musique de David KRK, DJ et producteur de musique Techno.">
+  <meta name="description" content="Discover the music of David KRK, Techno DJ and producer. Find his latest mixes and productions.">
   <meta name="robots" content="index,follow">
   <meta name="author" content="David KRK">
   <link rel="canonical" href="https://www.davidkrk.com/music.html">
@@ -14,14 +14,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.davidkrk.com/music.html">
   <meta property="og:title" content="David KRK · MUSIC · DJ TECHNO & PRODUCER">
-  <meta property="og:description" content="Découvrez la musique de David KRK, DJ et producteur de musique Techno.">
+  <meta property="og:description" content="Discover the music of David KRK, Techno DJ and producer. Find his latest mixes and productions.">
   <meta property="og:image" content="https://www.davidkrk.com/logo-30-01-25.png">
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://www.davidkrk.com/music.html">
   <meta property="twitter:title" content="David KRK · MUSIC · DJ TECHNO & PRODUCER">
-  <meta property="twitter:description" content="Découvrez la musique de David KRK, DJ et producteur de musique Techno.">
+  <meta property="twitter:description" content="Discover the music of David KRK, Techno DJ and producer. Find his latest mixes and productions.">
   <meta property="twitter:image" content="https://www.davidkrk.com/logo-30-01-25.png">
 
   <!-- Favicon -->
@@ -172,9 +172,9 @@
     <main class="text-center max-w-4xl mx-auto px-4 w-full music-main-content">
       <section class="player-load-wrapper" aria-labelledby="audio-player-trigger">
         <button type="button" id="audio-player-trigger" class="player-load-btn" aria-controls="audio-player-widget">
-          Charger le lecteur audio
+          Load audio player
         </button>
-        <p id="audio-player-note" class="player-load-note">Le lecteur externe se charge à la demande pour accélérer l’affichage de la page.</p>
+        <p id="audio-player-note" class="player-load-note">The external player loads on demand to speed up page rendering.</p>
         <p id="audio-player-status" class="visually-hidden" role="status" aria-live="polite"></p>
         <div id="audio-player-widget" class="elfsight-app-0d876127-462b-4b8f-95a5-33ec1a5916f8" data-elfsight-app-lazy hidden></div>
         <noscript>
@@ -293,10 +293,12 @@
           return;
         }
 
-        const t = langContent[document.documentElement.lang] || langContent.fr;
+        const t = langContent[document.documentElement.lang] || langContent.en;
 
         audioPlayerLoaded = true;
         audioPlayerWidget.hidden = false;
+        audioPlayerTrigger.textContent = t.player_loaded;
+        if (audioPlayerStatus) audioPlayerStatus.textContent = t.player_status;
       }
 
       if (audioPlayerTrigger) {
@@ -317,7 +319,19 @@
         document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
 
         localStorage.setItem('davidkrk_lang', lang);
-        newsLink.textContent = langContent[lang].news;
+
+        const t = langContent[lang] || langContent.en;
+        newsLink.textContent = t.news;
+
+        const setText = (id, value) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = value;
+        };
+        setText('youtube-section-title', t.youtube_title);
+        setText('youtube-btn-text', t.youtube_button);
+        setText('audio-player-note', t.player_note);
+        setText('audio-player-trigger', audioPlayerLoaded ? t.player_loaded : t.player_button);
+        setText('audio-player-status', audioPlayerLoaded ? t.player_status : '');
       }
 
       langBtns.forEach(btn => {
