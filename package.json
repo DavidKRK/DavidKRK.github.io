@@ -28,6 +28,6 @@
   "dependencies": {
     "@netlify/database": "^2.0.3",
     "@netlify/functions": "^6.1.2",
-    "drizzle-orm": "^1.0.0-rc.5"
+    "drizzle-orm": "^1.0.0-rc.6"
   }
 }
