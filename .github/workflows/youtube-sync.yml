@@ -158,7 +158,7 @@ jobs:
               cards += (
                   '<a href="' + safe_url + '" target="_blank" rel="noopener noreferrer" class="yt-card">'
                   '<div class="yt-thumb">'
-                  '<img src="' + safe_thumbnail + '" alt="" loading="lazy" width="320" height="180">'
+                  '<img src="' + safe_thumbnail + '" alt="' + safe_title + '" loading="lazy" width="320" height="180">'
                   '<span class="yt-play">&#9654;</span>'
                   '</div>'
                   '<p class="yt-title">' + safe_title + '</p>'
