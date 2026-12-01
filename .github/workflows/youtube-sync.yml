@@ -168,7 +168,7 @@ jobs:
 
           channel_link = ('<a href="https://www.youtube.com/@DavidKRKofficial"'
                           ' target="_blank" rel="noopener noreferrer"'
-                          ' class="yt-channel-link">&#127909; <span id="youtube-btn-text">Voir toutes les vid\u00e9os</span></a>')
+                          ' class="yt-channel-link">&#127909; <span id="youtube-btn-text">View all videos</span></a>')
 
           youtube_block = (
               '<!-- YOUTUBE-AUTO-START -->\n'
