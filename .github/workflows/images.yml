@@ -35,7 +35,7 @@ jobs:
       # La version est épinglée sur le commit de la version 1.4.1 pour la sécurité
       - name: Optimisation des images (calibreapp/image-actions)
         id: optimize
-        uses: calibreapp/image-actions@9d037c06280028c110ff61c433ad4dc7d33c3c43
+        uses: calibreapp/image-actions@761ca74da1e23f79c4892b4311e153f2d93780eb
         with:
           # Ne pas créer de PR automatique : commiter directement
           compressOnly: true
