@@ -19,9 +19,9 @@ Périmètre: pages HTML publiques (`index`, `bio`, `music`, `event`, `news`, `co
   - `event.html`
   - `shop.html`
 - Preuves:
-  - `news.html` ne contient ni canonical, ni `og:url`, ni `twitter:card` dans l’entête ([news.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/news.html:4), [news.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/news.html:16)).
-  - `event.html` ne contient pas de canonical ([event.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/event.html:7)).
-  - `shop.html` ne contient pas de canonical ([shop.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/shop.html:7)).
+  - `news.html` ne contient ni canonical, ni `og:url`, ni `twitter:card` dans l’entête ([news.html](../news.html#L2-L16)).
+  - `event.html` ne contient pas de canonical ([event.html](../event.html#L2-L15)).
+  - `shop.html` ne contient pas de canonical ([shop.html](../shop.html#L2-L15)).
 - Impact:
   - Partage social potentiellement incomplet/incohérent (aperçus moins riches).
   - Canonicalisation inégale entre pages, ce qui peut diluer les signaux SEO.
@@ -35,51 +35,50 @@ Périmètre: pages HTML publiques (`index`, `bio`, `music`, `event`, `news`, `co
   - `index.html`, `bio.html`, `contact.html`, `event.html`, `shop.html`
   - `robots.txt`, `sitemap.xml`, `CNAME`
 - Preuves:
-  - Canonical homepage en `https://www.davidkrk.com/` ([index.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/index.html:11)).
-  - `og:url` homepage en `https://davidkrk.com/` ([index.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/index.html:15)).
-  - Même schéma sur `bio`, `contact`, `event`, `shop` ([bio.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/bio.html:12), [bio.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/bio.html:16), [contact.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/contact.html:12), [contact.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/contact.html:14), [event.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/event.html:13), [shop.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/shop.html:13)).
-  - Le site déclare `www` comme domaine principal dans `CNAME` et `robots/sitemap` ([CNAME](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/CNAME:1), [robots.txt](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/robots.txt:4), [sitemap.xml](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/sitemap.xml:3)).
+  - Canonical homepage en `https://www.davidkrk.com/` ([index.html](../index.html#L11)).
+  - `og:url` homepage en `https://davidkrk.com/` ([index.html](../index.html#L15)).
+  - Même schéma sur `bio`, `contact`, `event`, `shop` ([bio.html](../bio.html#L12), [bio.html](../bio.html#L16), [contact.html](../contact.html#L12), [contact.html](../contact.html#L14), [event.html](../event.html#L13), [shop.html](../shop.html#L13)).
+  - Le site déclare `www` dans `CNAME` et `robots/sitemap` ([CNAME](../CNAME#L1), [robots.txt](../robots.txt#L4), [sitemap.xml](../sitemap.xml#L4)).
 - Impact:
   - Signaux d’URL canonique et sociale non alignés, risque de consolidation SEO moins nette.
 - Proposition de correction:
   - Standardiser toutes les URL metadata sur `https://www.davidkrk.com`.
 
-### 3) Attribut `lang` HTML fixé à `en` sur des pages à contenu multilingue/francophone par défaut
-- Priorité: Moyenne
+### 3) Langue initiale et métadonnées statiques: cohérence dépendante de la stratégie
+- Priorité: À évaluer selon la stratégie de langue indexée
 - Fichiers concernés:
-  - `index.html`, `bio.html`, `contact.html`, `event.html`, `music.html`, `news.html`, `shop.html`
+  - `index.html`, `music.html` (exemples)
 - Preuves:
-  - `<html lang="en">` présent sur ces pages (exemples: [index.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/index.html:2), [bio.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/bio.html:2), [news.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/news.html:2)).
-  - Une partie importante du contenu et des métadonnées est en français (ex.: description FR sur homepage [index.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/index.html:8)).
+  - Les pages d’exemple ont `lang="en"` et affichent initialement le contenu anglais ([index.html](../index.html#L2), [index.html](../index.html#L63-L84), [music.html](../music.html#L2), [music.html](../music.html#L122-L140)).
+  - La description statique de la page d’accueil est en français ([index.html](../index.html#L8)); sur la page musique, le script peut changer la langue du document selon la préférence enregistrée, mais pas les métadonnées statiques ([music.html](../music.html#L306-L329)).
 - Impact:
-  - Signal linguistique imprécis pour moteurs de recherche et technologies d’assistance.
+  - Aucune incohérence de langue par défaut n’est établie: l’anglais correspond au rendu initial. Une discordance SEO n’existe que si les métadonnées françaises sont censées décrire cette version anglaise ou si d’autres locales doivent être indexées.
 - Proposition de correction:
-  - Définir une langue par défaut alignée sur la version réellement affichée au chargement.
-  - Option plus robuste: pages par locale + `hreflang`.
+  - Définir les langues et locales que la stratégie SEO doit indexer; adapter les métadonnées ou créer des URL par locale avec `hreflang` seulement si cela correspond à cette stratégie.
 
 ### 4) Miniatures YouTube sans texte alternatif dans la section musique
 - Priorité: Moyenne
 - Fichiers concernés:
   - `music.html`
 - Preuves:
-  - Miniatures avec `alt=""` dans le HTML rendu de la grille ([music.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/music.html:189)).
+  - Miniatures avec `alt=""` dans le HTML rendu de la grille ([music.html](../music.html#L189)).
   - Contrôle local mobile: 6 images/6 avec `alt` vide sur `music.html`.
 - Impact:
   - Opportunité SEO image et accessibilité réduite (même si le titre adjacent apporte du contexte visuel).
 - Proposition de correction:
   - Utiliser un `alt` descriptif basé sur le titre vidéo (ou marquer explicitement décoratif si intentionnel et redondance maîtrisée).
 
-### 5) `actualites.html` en redirection méta sans directives explicites `noindex`
-- Priorité: Faible à Moyenne
+### 5) `actualites.html` utilise une redirection méta
+- Priorité: Observation vérifiée; conséquence SEO non établie
 - Fichiers concernés:
   - `actualites.html`
 - Preuves:
-  - Redirection via `meta http-equiv="refresh"` ([actualites.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/actualites.html:8)).
-  - Pas de `meta name="robots"` sur cette page ([actualites.html](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/actualites.html:1)).
+  - Redirection via `meta http-equiv="refresh"` ([actualites.html](../actualites.html#L2-L8)).
+  - Aucun `meta name="robots"` dans l’entête visible ([actualites.html](../actualites.html#L2-L8)).
 - Impact:
-  - Risque d’indexation non souhaitée d’une page de transition selon comportements crawler.
+  - L’audit confirme la redirection et l’absence de directive robots, mais ne vérifie pas si un moteur indexe cette URL.
 - Proposition de correction:
-  - Ajouter `noindex,follow` sur `actualites.html` ou remplacer par redirection HTTP 301 côté plateforme.
+  - Si l’URL ne doit pas être indexée, évaluer `noindex,follow` ou une redirection HTTP 301 côté plateforme.
 
 ## Affichage mobile: constats vérifiés
 
@@ -89,7 +88,7 @@ Périmètre: pages HTML publiques (`index`, `bio`, `music`, `event`, `news`, `co
   - `assets/css/style.css`, `assets/css/news-feed.css`
 - Preuves:
   - Contrôle local sur `index`, `news`, `music` en 390px de large: `scrollWidth == clientWidth`.
-  - Règles CSS favorables: `overflow-x: hidden` global ([style.css](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/assets/css/style.css:234)), grille news responsive ([news-feed.css](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/assets/css/news-feed.css:7)).
+  - Règles CSS favorables: `overflow-x: hidden` global ([style.css](../assets/css/style.css#L234)), grille news responsive ([news-feed.css](../assets/css/news-feed.css#L7)).
 - Impact:
   - Pas d’anomalie bloquante détectée sur ce point précis.
 - Proposition:
@@ -100,7 +99,7 @@ Périmètre: pages HTML publiques (`index`, `bio`, `music`, `event`, `news`, `co
 - Fichiers concernés:
   - `assets/css/style.css`
 - Preuves:
-  - Liens header et boutons langue définis avec `min-height/min-width` à 44px+ ([style.css](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/assets/css/style.css:285), [style.css](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/assets/css/style.css:519), [style.css](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/assets/css/style.css:573)).
+  - Liens header et boutons langue définis avec `min-height/min-width` à 44px+ ([style.css](../assets/css/style.css#L285), [style.css](../assets/css/style.css#L519), [style.css](../assets/css/style.css#L573)).
 - Impact:
   - Meilleure utilisabilité mobile (touch targets).
 - Proposition:
@@ -113,7 +112,7 @@ Périmètre: pages HTML publiques (`index`, `bio`, `music`, `event`, `news`, `co
 - Fichiers concernés:
   - `assets/css/style.css`, pages avec scripts/widgets externes
 - Indices:
-  - Fond plein écran appliqué globalement ([style.css](/home/runner/work/DavidKRK.github.io/DavidKRK.github.io/assets/css/style.css:241)).
+  - Fond plein écran appliqué globalement ([style.css](../assets/css/style.css#L241)).
   - Dépendances externes fonts/icons/widgets sur plusieurs pages.
 - Pourquoi c’est une hypothèse:
   - Aucune mesure Core Web Vitals complète (LCP/INP/CLS) n’a été exécutée dans cet audit local.
@@ -130,6 +129,15 @@ Périmètre: pages HTML publiques (`index`, `bio`, `music`, `event`, `news`, `co
   - Peut être acceptable selon la stratégie cible; pas bloquant si l’objectif principal est une seule version indexée.
 - Vérification recommandée:
   - Définir la stratégie SEO internationale (marchés prioritaires, langues à indexer distinctement).
+
+### H3) Indexation de `actualites.html` non vérifiée
+- Priorité: Faible à moyenne, à confirmer
+- Indices:
+  - La page utilise une redirection méta sans directive robots explicite ([actualites.html](../actualites.html#L2-L8)).
+- Pourquoi c’est une hypothèse:
+  - L’absence de `noindex` ne prouve pas qu’un moteur indexe cette URL; aucune validation Search Console ou mesure d’indexation n’a été réalisée.
+- Vérification recommandée:
+  - Vérifier l’état d’indexation et décider si cette URL de transition doit rester accessible aux moteurs.
 
 ## Vérifications non réalisées
 - Audit Lighthouse mobile complet page par page (scores détaillés par URL).
@@ -148,9 +156,9 @@ Le site dispose déjà de bases SEO utiles (`robots.txt`, `sitemap.xml`, pages p
 - Ajouter bloc Open Graph/Twitter complet sur `news`.
 
 ### P2
-- Clarifier la langue par défaut (`lang`) et la stratégie multilingue SEO (`hreflang` si nécessaire).
+- Définir la stratégie de langues indexées et aligner `lang`/métadonnées en conséquence (`hreflang` si nécessaire).
 - Corriger les `alt` vides des miniatures vidéo quand elles portent de l’information utile.
 
 ### P3
-- Traiter `actualites.html` en redirection SEO propre (idéalement HTTP 301, sinon `noindex,follow`).
+- Après vérification de la stratégie d’indexation, traiter `actualites.html` si nécessaire (idéalement HTTP 301, sinon `noindex,follow`).
 - Étendre l’audit Lighthouse mobile aux pages non couvertes dans le workflow actuel (`event`, `news`, `shop`).
