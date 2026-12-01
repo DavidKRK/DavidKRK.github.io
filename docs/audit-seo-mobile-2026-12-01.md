@@ -162,3 +162,7 @@ Le site dispose déjà de bases SEO utiles (`robots.txt`, `sitemap.xml`, pages p
 ### P3
 - Après vérification de la stratégie d’indexation, traiter `actualites.html` si nécessaire (idéalement HTTP 301, sinon `noindex,follow`).
 - Étendre l’audit Lighthouse mobile aux pages non couvertes dans le workflow actuel (`event`, `news`, `shop`).
+
+## Décisions de suivi (P2/P3)
+- P2: une seule version indexée (rendu initial en anglais, bascule de langue côté client). Pas de `hreflang` ni d'URL par locale tant qu'aucun marché multilingue n'est ciblé.
+- P3: `actualites.html` déclare déjà un canonical vers `news.html`. GitHub Pages ne permet pas de 301; on évite `noindex` qui contredirait ce canonical. Aucun changement.
