@@ -305,7 +305,9 @@
         audioPlayerTrigger.addEventListener('click', loadAudioPlayer);
       }
 
-      function switchLanguage(lang) {
+      function switchLanguage(requestedLang) {
+        const lang = langContent[requestedLang] ? requestedLang : 'en';
+
         langContents.forEach(content => content.classList.remove('active'));
         langBtns.forEach(b => b.classList.remove('active'));
 
@@ -320,7 +322,7 @@
 
         localStorage.setItem('davidkrk_lang', lang);
 
-        const t = langContent[lang] || langContent.en;
+        const t = langContent[lang];
         newsLink.textContent = t.news;
 
         const setText = (id, value) => {
