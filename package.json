@@ -5,6 +5,7 @@
   "scripts": {
     "build": "npm run validate",
     "validate": "node -e \"JSON.parse(require('fs').readFileSync('manifest.json', 'utf8')); console.log('Static site validation passed')\"",
+    "test:smoke": "node scripts/smoke-test.mjs",
     "typecheck": "tsc --noEmit",
     "minify:css": "npx csso assets/css/style.css -o assets/css/style.min.css",
     "minify:js": "npx terser assets/js/main.js -o assets/js/main.min.js -c -m",

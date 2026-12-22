@@ -38,6 +38,9 @@ jobs:
       - name: Validate static site
         run: npm run build
 
+      - name: Run Smoke Tests (Rendu HTML local)
+        run: npm run test:smoke
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
