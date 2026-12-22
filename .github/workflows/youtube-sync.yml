@@ -41,60 +41,81 @@ jobs:
           import json
           import os
           import re
+          import sys
           import requests
 
-          api_key = os.environ.get('YOUTUBE_API_KEY', '')
+          api_key = os.environ.get('YOUTUBE_API_KEY', '').strip()
           if not api_key:
               print('YOUTUBE_API_KEY non configure - abandon')
-              exit(0)
+              sys.exit(0)
 
-          channel_handle = 'DavidKRKofficial'
+          channel_handle = os.environ.get('YOUTUBE_CHANNEL_HANDLE', 'DavidKRKofficial').strip().lstrip('@')
+          known_channel_id = os.environ.get('YOUTUBE_CHANNEL_ID', '').strip()
 
-          search_url = (
-              'https://www.googleapis.com/youtube/v3/search'
+          uploads_playlist_id = None
+
+          # Etape 1 : Obtenir l'ID de la playlist uploads (Cout : 0 ou 1 unite)
+          if known_channel_id and known_channel_id.startswith('UC'):
+              uploads_playlist_id = 'UU' + known_channel_id[2:]
+              print('Utilisation du CHANNEL_ID: ' + known_channel_id + ' -> ' + uploads_playlist_id)
+          else:
+              channel_url = (
+                  'https://www.googleapis.com/youtube/v3/channels'
+                  '?key=' + api_key
+                  + '&forHandle=' + channel_handle
+                  + '&part=contentDetails'
+              )
+              r = requests.get(channel_url, timeout=30)
+              data = r.json()
+
+              if 'items' not in data or len(data['items']) == 0:
+                  print('Erreur: chaine YouTube introuvable pour @' + channel_handle)
+                  print(data)
+                  sys.exit(1)
+
+              uploads_playlist_id = data['items'][0]['contentDetails']['relatedPlaylists']['uploads']
+              print('Playlist uploads resolue: ' + uploads_playlist_id)
+
+          # Etape 2 : Recuperer les 50 dernieres videos via playlistItems (Cout : 1 unite)
+          playlist_url = (
+              'https://www.googleapis.com/youtube/v3/playlistItems'
               '?key=' + api_key
-              + '&q=' + channel_handle
-              + '&type=channel&part=snippet&maxResults=1'
+              + '&playlistId=' + uploads_playlist_id
+              + '&part=snippet&maxResults=50'
           )
-          r = requests.get(search_url, timeout=30)
-          data = r.json()
+          r2 = requests.get(playlist_url, timeout=30)
+          playlist_data = r2.json()
 
-          if 'items' not in data or len(data['items']) == 0:
-              print('Erreur: chaine YouTube introuvable')
-              print(data)
-              exit(1)
-
-          channel_id = data['items'][0]['snippet']['channelId']
-          print('Channel ID trouve: ' + channel_id)
-
-          videos_url = (
-              'https://www.googleapis.com/youtube/v3/search'
-              '?key=' + api_key
-              + '&channelId=' + channel_id
-              + '&part=snippet,id&order=date&maxResults=50&type=video'
-          )
-          r2 = requests.get(videos_url, timeout=30)
-          videos = r2.json()
-
-          if 'items' not in videos:
-              print('Erreur: impossible de recuperer les videos')
-              print(videos)
-              exit(1)
+          if 'items' not in playlist_data:
+              print('Erreur: impossible de recuperer les elements de la playlist')
+              print(playlist_data)
+              sys.exit(1)
 
           youtube_id_re = re.compile(r'^[A-Za-z0-9_-]{11}$')
-          placeholder_titles = {'test', 'placeholder'}
+          placeholder_titles = {'test', 'placeholder', 'private video', 'deleted video'}
           video_list = []
-          for item in videos['items']:
-              video_id = item.get('id', {}).get('videoId', '').strip()
+
+          for item in playlist_data['items']:
+              snippet = item.get('snippet', {})
+              resource = snippet.get('resourceId', {})
+              video_id = resource.get('videoId', '').strip()
+
               if not youtube_id_re.match(video_id):
-                  print('Vid\u00e9o ignor\u00e9e (id YouTube invalide): ' + repr(video_id))
                   continue
-              title = html.unescape(item['snippet']['title']).strip()
-              if title.casefold() in placeholder_titles:
-                  print('Vid\u00e9o ignor\u00e9e (titre de test exact): ' + video_id)
+
+              title = html.unescape(snippet.get('title', '')).strip()
+              if title.casefold() in placeholder_titles or not title:
                   continue
-              thumb = item['snippet']['thumbnails']['high']['url']
-              published = item['snippet']['publishedAt'][:10]
+
+              thumbs = snippet.get('thumbnails', {})
+              thumb = (
+                  thumbs.get('high', {}).get('url')
+                  or thumbs.get('medium', {}).get('url')
+                  or thumbs.get('default', {}).get('url')
+                  or ('https://i.ytimg.com/vi/' + video_id + '/hqdefault.jpg')
+              )
+              published = snippet.get('publishedAt', '')[:10]
+
               video_list.append({
                   'id': video_id,
                   'title': title,
@@ -106,8 +127,8 @@ jobs:
           with open('assets/data/youtube-videos.json', 'w', encoding='utf-8') as f:
               json.dump(video_list, f, ensure_ascii=False, indent=2)
 
-          print(str(len(video_list)) + ' videos sauvegardees dans assets/data/youtube-videos.json')
-          for v in video_list:
+          print(str(len(video_list)) + ' videos sauvegardees dans assets/data/youtube-videos.json (2 unites de quota)')
+          for v in video_list[:5]:
               print(' - [' + v['published'] + '] ' + v['title'])
           PY
 
