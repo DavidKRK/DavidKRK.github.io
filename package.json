@@ -3,8 +3,9 @@
   "version": "2.0.0",
   "description": "Site officiel DJ David KRK",
   "scripts": {
-    "build": "npm run validate",
+    "build": "npm run validate && npm run generate:file-list",
     "validate": "node -e \"JSON.parse(require('fs').readFileSync('manifest.json', 'utf8')); console.log('Static site validation passed')\"",
+    "generate:file-list": "node scripts/generate-file-list.mjs",
     "test:smoke": "node scripts/smoke-test.mjs",
     "typecheck": "tsc --noEmit",
     "minify:css": "npx csso assets/css/style.css -o assets/css/style.min.css",
