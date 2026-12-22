@@ -1,19 +1,37 @@
-# Repository guidance for Gemini CLI
+# Repository Guidance for AI Agents & Gemini CLI
 
-## Workflow failure handling
+Ce document centralise les règles d'intervention, prompts et consignes pour les agents IA actifs sur les dépôts de l'écosystème David KRK (Claude Agent, Gemini CLI, Perplexity, etc.).
 
-- Start with the failing GitHub Actions logs and the workflow file that triggered them.
-- Explain the root cause before proposing a fix.
-- Prefer the smallest production-safe workflow change that resolves the failure.
+---
 
-## Repository-specific rules
+## 1. Rôles et Responsabilités des Agents
 
-- The default branch for this repository is `gh-pages`; do not assume `main`.
-- Keep workflow changes focused and avoid unrelated automation churn.
-- For website or workflow changes that touch the Node build pipeline, validate with `npm ci` and `npm run build`.
+- **Claude Agent (Anthropic) :** Crée des PRs automatiques sur les issues techniques complexes.
+- **Gemini CLI :** Revue automatisée des PRs et triage planifié des issues.
+- **Perplexity / Assistant Principal :** Orchestration globale, audits de sécurité, synchronisation multiplateforme et génération du classeur de traçabilité.
 
-## Automation behavior
+---
 
-- Use only supported Gemini models. The repository fallback model is `gemini-2.5-flash`.
-- If a requested Gemini model is unsupported, fall back to the repository default and explain the fallback in the workflow logs.
-- If a request is not already on a pull request branch, do not assume that creating or pushing a new branch will be allowed; report the blocker clearly instead of forcing an unsafe workflow.
+## 2. Règles Fondamentales des Dépôts
+
+### Frontend (`DavidKRK/DavidKRK.github.io`)
+- **Branche de production :** `gh-pages` (ne jamais assumer `main`).
+- **Pipeline de build :** `npm run build` (valide le `manifest.json` et génère automatiquement `file_list.txt`).
+- **Smoke Tests CI :** `npm run test:smoke` vérifie le code HTTP 200 et la structure HTML sur les 8 pages clés (`index`, `bio`, `music`, `event`, `news`, `contact`, `shop`, `stats`).
+- **Contrôle des liens :** Vérification locale via **Lychee** (`.lychee-local.toml`). Aucun plugin Netlify externe obsolète.
+
+### Backend (`DavidKRK/davidkrk-automation-backend`)
+- **Branche de production :** `main`.
+- 🔒 **Règle absolue :** Ne jamais committer directement sur `main`. Toujours créer une branche dédiée (`feat/`, `fix/`, `perf/`) et ouvrir une Pull Request.
+- 🔒 **Sécurité AppSync :** Ne jamais ouvrir `StreamSession` ou `StreamDestination` en `publicApiKey` (réservé au groupe `admin`). Seul `ContentPost` est ouvert en lecture publique.
+- 🔒 **Secrets :** Ne jamais exposer de tokens, clés API ou secrets dans les logs, issues, webhooks ou commits.
+
+---
+
+## 3. Workflow Failure Handling & Modèles Autorisés
+
+- Démarrer systématiquement par l'analyse des logs d'échec GitHub Actions et le fichier de workflow concerné.
+- Expliquer la cause racine avant de proposer une modification.
+- Privilégier la modification la plus restreinte et sûre pour la production.
+- Utiliser uniquement les modèles Gemini supportés. Le modèle de secours par défaut est `gemini-2.5-flash`.
+- Si un modèle n'est pas supporté, basculer sur le modèle par défaut et consigner le repli dans les logs du workflow.

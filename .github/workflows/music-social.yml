@@ -3,13 +3,10 @@ name: 🎵 Mise à jour musicale - Notification & Réseaux Sociaux
 on:
   push:
     branches: [main, gh-pages]
-    # Déclencher uniquement quand music.html est modifié
     paths:
       - 'music.html'
-  # Déclenchement manuel pour tester le workflow
   workflow_dispatch:
 
-# Permissions minimales : lecture du code + création d'issues
 permissions:
   contents: read
   issues: write
@@ -20,13 +17,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Récupérer le code source avec l'historique complet pour comparer tout le push
       - name: Checkout du dépôt
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
-      # Extraire les changements apportés à music.html depuis le dernier commit
       - name: Analyser les modifications de music.html
         id: diff
         run: |
@@ -45,14 +40,9 @@ jobs:
             TARGET_REF="HEAD"
           fi
 
-          # Sur un push, comparer la plage exacte de commits de l'événement.
-          # En exécution manuelle (workflow_dispatch), revenir au commit précédent.
           DIFF=$(git diff "$BASE_REF" "$TARGET_REF" -- music.html)
-
-          # Extraire les lignes ajoutées (nouvelles entrées)
           ADDED=$(echo "$DIFF" | grep "^+" | grep -v "^+++" | sed 's/^+//' | head -50)
 
-          # Extraire uniquement la section auto YouTube (source réelle des nouvelles entrées musicales)
           YOUTUBE_VIDEO_PATTERN='https?://(www\.)?(youtube\.com/watch\?v=[^"[:space:]<]+|youtube\.com/shorts/[^"[:space:]<]+|youtu\.be/[^"[:space:]<]+)'
           SOUNDCLOUD_PATTERN='https?://(www\.)?soundcloud\.com/[^"[:space:]<]+'
           BANDCAMP_PATTERN='https?://([^"[:space:]<]+\.)?bandcamp\.com/[^"[:space:]<]+'
@@ -66,18 +56,13 @@ jobs:
           MUSIC_BLOCK_DIFF=$(diff -u <(echo "$OLD_MUSIC_BLOCK") <(echo "$NEW_MUSIC_BLOCK") || true)
           MUSIC_BLOCK_ADDED=$(echo "$MUSIC_BLOCK_DIFF" | grep "^+" | grep -v "^+++" | sed 's/^+//' | head -50)
 
-          # Compter les lignes modifiées en excluant les en-têtes de diff (+++ / ---)
           LINES_ADDED=$(echo "$DIFF" | grep "^+" | grep -v "^+++" | wc -l)
           LINES_REMOVED=$(echo "$DIFF" | grep "^-" | grep -v "^---" | wc -l)
 
-          # Sauvegarder les infos dans les outputs
           echo "lines_added=$LINES_ADDED" >> "$GITHUB_OUTPUT"
           echo "lines_removed=$LINES_REMOVED" >> "$GITHUB_OUTPUT"
-
-          # Sauvegarder le diff dans un fichier temporaire pour l'issue
           echo "$ADDED" > /tmp/music_changes.txt
 
-          # Détecter une vraie nouveauté musicale (nouveaux liens de contenu par rapport à l'état précédent)
           extract_music_links() {
             echo "$1" | grep -oiE "$MUSIC_LINK_PATTERN" | LC_ALL=C sort -u
           }
@@ -92,7 +77,6 @@ jobs:
             echo "has_music_content=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # Créer une issue GitHub récapitulative de la mise à jour musicale
       - name: Créer une issue "New Music Update"
         if: steps.diff.outputs.has_music_content == 'true'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
@@ -115,41 +99,93 @@ jobs:
             const linesRemoved = process.env.LINES_REMOVED;
             const now = new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' });
 
-            // ─────────────────────────────────────────
-            // Template de post pour réseaux sociaux
-            // ─────────────────────────────────────────
+            // ─────────────────────────────────────────────────────────
+            // Modèles de publications dans les 6 langues officielles du site
+            // (Français, English, Castellano, Euskara, العربية, Українська)
+            // Signature officielle : "May The Techno Be With You"
+            // ─────────────────────────────────────────────────────────
             const socialTemplate = [
-              '## 📱 Template de post pour réseaux sociaux',
+              '## 📱 Modèles de publication multilingues (6 langues)',
               '',
-              '### Instagram / Facebook',
-              '```',
-              '🎵 Nouvelle mise à jour sur mon site !',
+              '### 🇫🇷 Français (FR)',
+              '```text',
+              '🎵 Nouvelle sortie / Actualité musicale sur www.davidkrk.com !',
               '',
-              '🔥 Nouveau contenu musical disponible sur https://davidkrk.com',
+              '🔥 Découvrez les dernières productions, sets vidéo et l\'edit exclusif sur mon site officiel.',
+              '🎧 Écoutez directement via le lecteur audio interactif et explorez les nouveautés dans Actualités.',
               '',
-              '🎧 DJ & Producteur Techno depuis 1999',
-              '📍 Saint-Jean-de-Luz, France',
-              '',
-              '#DavidKRK #Techno #DJ #Music #NewRelease #TechnoMusic #Underground',
-              '#BasqueCountry #SaintJeanDeLuz #ElectronicMusic',
-              '```',
-              '',
-              '### Twitter / X',
-              '```',
-              '🎵 Nouveau contenu musical sur https://davidkrk.com !',
-              '#DavidKRK #Techno #DJ #NewMusic',
+              'May The Techno Be With You ⚡',
+              '📍 Saint-Jean-de-Luz · Pays Basque',
+              '👉 https://www.davidkrk.com/music.html',
+              '#DavidKRK #Techno #NewMusic #SaintJeanDeLuz #ElectronicMusic',
               '```',
               '',
-              '### SoundCloud / Bandcamp',
+              '### 🇬🇧 English (EN)',
+              '```text',
+              '🎵 New release & music update on www.davidkrk.com!',
+              '',
+              '🔥 Check out the latest techno productions, video sets, and exclusive edits on my official website.',
+              '🎧 Stream directly through the interactive audio player and catch the latest feed in News.',
+              '',
+              'May The Techno Be With You ⚡',
+              '📍 Saint-Jean-de-Luz · Basque Country',
+              '👉 https://www.davidkrk.com/music.html',
+              '#DavidKRK #Techno #DJSet #NewRelease #ElectronicMusic',
               '```',
-              '🔥 New track/mix available! Check it out on https://davidkrk.com',
-              '#techno #underground #dj #producer #saintjeandeLuz',
+              '',
+              '### 🇪🇸 Castellano (ES)',
+              '```text',
+              '🎵 ¡Nuevo lanzamiento y actualización musical en www.davidkrk.com!',
+              '',
+              '🔥 Descubre las últimas producciones techno, sesiones en vídeo y edits exclusivos en mi web oficial.',
+              '🎧 Escucha directamente en el reproductor de audio interactivo y descubre las novedades en Noticias.',
+              '',
+              'May The Techno Be With You ⚡',
+              '📍 San Juan de Luz · País Vasco',
+              '👉 https://www.davidkrk.com/music.html',
+              '#DavidKRK #Techno #MusicaElectronica #DJ #PaisVasco',
+              '```',
+              '',
+              '### 🟢 Euskara (EU)',
+              '```text',
+              '🎵 Musika berria eta azken argitalpenak www.davidkrk.com gunean!',
+              '',
+              '🔥 Ezagutu azken techno ekoizpenak, bideo-saioak eta edizio esklusiboak nire webgune ofizialean.',
+              '🎧 Entzun zuzenean audio-erreproduzitzaile interaktiboaren bidez eta ikusi berriak Berriak atalean.',
+              '',
+              'May The Techno Be With You ⚡',
+              '📍 Donibane Lohizune · Euskal Herria',
+              '👉 https://www.davidkrk.com/music.html',
+              '#DavidKRK #Techno #EuskalHerria #DonibaneLohizune #MusikaElektronikoa',
+              '```',
+              '',
+              '### 🇸🇦 العربية (AR)',
+              '```text',
+              '🎵 إصدار جديد وتحديث موسيقي على www.davidkrk.com!',
+              '',
+              '🔥 اكتشف أحدث إنتاجات موسيقى التكنو، ومجموعات الفيديو، والإصدارات الحصرية على موقعي الرسمي.',
+              '🎧 استمع مباشرة عبر مشغل الصوت التفاعلي وتابع آخر المستجدات في قسم الأخبار.',
+              '',
+              'May The Techno Be With You ⚡',
+              '📍 سان جان دو لوز · إقليم الباسك',
+              '👉 https://www.davidkrk.com/music.html',
+              '#DavidKRK #Techno #موسيقى_إلكترونية #دي_جي',
+              '```',
+              '',
+              '### 🇺🇦 Українська (UK)',
+              '```text',
+              '🎵 Новий реліз та музичні оновлення на www.davidkrk.com!',
+              '',
+              '🔥 Відкрийте для себе найновіші техно-треки, відео-сети та ексклюзивні едіти на моєму офіційному сайті.',
+              '🎧 Слухайте безпосередньо через інтерактивний аудіоплеєр та переглядайте новинки у розділі Новини.',
+              '',
+              'May The Techno Be With You ⚡',
+              '📍 Сен-Жан-де-Lюз · Країна Басків',
+              '👉 https://www.davidkrk.com/music.html',
+              '#DavidKRK #Techno #ЕлектроннаМузика #Діджей',
               '```',
             ].join('\n');
 
-            // ─────────────────────────────────────────
-            // Contenu principal de l'issue
-            // ─────────────────────────────────────────
             const issueBody = [
               '## 🎵 Mise à jour de la page musicale détectée',
               '',
@@ -170,18 +206,15 @@ jobs:
               '',
               '---',
               '',
-              '### ✅ Checklist de publication',
-              '- [ ] Vérifier que le nouveau contenu est visible sur https://davidkrk.com/music.html',
-              '- [ ] Poster sur Instagram',
-              '- [ ] Poster sur Facebook',
-              '- [ ] Poster sur Twitter / X',
-              '- [ ] Partager sur SoundCloud si nouveau mix/track',
-              '- [ ] Mettre à jour la bio si nécessaire',
+              '### ✅ Checklist de diffusion multilingue',
+              '- [ ] Vérifier la bonne visibilité sur https://davidkrk.com/music.html',
+              '- [ ] Copier/coller la version FR sur Google Business Profile & Facebook',
+              '- [ ] Diffuser sur Instagram & Twitter / X',
+              '- [ ] Partager sur SoundCloud / Mixcloud',
               '',
               '_Issue créée automatiquement par le workflow music-social._'
             ].join('\n');
 
-            // S'assurer que les labels requis existent avant de créer l'issue
             const requiredLabels = [
               { name: 'music',        color: '1d76db', description: 'Mise à jour musicale' },
               { name: 'social-media', color: 'bfd4f2', description: 'Post réseaux sociaux' },
@@ -209,7 +242,6 @@ jobs:
               }
             }
 
-            // Créer l'issue de notification
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
